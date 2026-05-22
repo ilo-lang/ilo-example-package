@@ -1,0 +1,19 @@
+-- index.ilo — ilo-lang/ilo-example-package
+-- Demo package: four small utility functions.
+
+-- greet name>t — prepend "hello, " to a name
+greet name:t>t;cat "hello, " name
+
+-- shout text>t — convert text to uppercase
+shout text:t>t;upr text
+
+-- safe-div a b>R n t — divide, guarding against zero divisor
+safe-div a:n b:n>R n t
+  =(b) 0{ret err "division by zero"}
+  ok /a b
+
+-- clamp x lo hi>n — constrain x to [lo, hi]
+clamp x:n lo:n hi:n>n
+  <(x) lo{ret lo}
+  >(x) hi{ret hi}
+  x
